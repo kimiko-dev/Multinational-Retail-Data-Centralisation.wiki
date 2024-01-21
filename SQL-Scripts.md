@@ -8,7 +8,7 @@ We then added a new column to the `dim_products` table called `weight_class`. Th
 - If "weight" is between 40kg (inclusive) and 140kg (exclusive), it's categorised as 'Heavy.'
 - If "weight" is 140kg or greater, it's categorised as 'Truck_Required.'
 
-Next in the `dim_products` table, we renamed the `removed` column to `still_available`. We then updated the values in the `still_available` column to boolean values. If the product is assigned `Still_available` we change it to `True`. And if the product is assigned `Removed`, we change it to `False`.
+Next, in the `dim_products` table, we renamed the `removed` column to `still_available`. We then updated the values in the `still_available` column to boolean values. If the product is assigned `Still_available` we change it to `True`. And if the product is assigned `Removed`, we change it to `False`.
 
 In the appropriate tables, we assigned primary keys to columns that appear in the `orders_table`. Conversely, we assigned foreign keys to columns in the `orders_table` which correspond to the primary keys. 
 
