@@ -1,4 +1,4 @@
-In this project, I implemented an ETL (Extract, Transform, Load) pipeline to migrate data from vast sources into one, centralised database.
+In this project, I implemented an ETL (Extract, Transform, Load) pipeline to migrate data from vast sources into one centralised database.
 
 ### Extract
 
@@ -28,3 +28,4 @@ The 6 tables where uploaded to the `sales_data` postgres database in the [`uploa
 
 Below is an image highlighting the flow of data through the whole ETL process.
 
+![Diagrams/Pipeline_Architecture.png](https://github.com/kimiko-dev/Multinational-Retail-Data-Centralisation/blob/master/Diagrams/Pipeline_Architecture.png?raw=true)
