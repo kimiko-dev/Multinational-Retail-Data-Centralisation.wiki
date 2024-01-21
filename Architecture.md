@@ -1,4 +1,6 @@
-In this project, I implemented an ETL (Extract, Transform, Load) pipeline to migrate data from vast sources into one centralised database.
+### About
+
+In this project, I implemented an ETL (Extract, Transform, Load) pipeline to migrate data from vast sources into one centralised database. I will showcase what happened at each stage, and will provide an architecture diagram of the pipeline.
 
 ### Extract
 
@@ -10,15 +12,15 @@ For the store data, I created a method called `list_number_of_stores` seen in th
 
 For the product and date time data, I created a method called `extract_from_s3` seen in the `DataExtractor` class in the [`data_extractor.py`](https://github.com/kimiko-dev/Multinational-Retail-Data-Centralisation/blob/master/ETL%20Scripts/data_extractor.py) script. This method connected to an S3 bucket, and extracted the desired data into two separate dataframes.
 
-For a more in depth explanation for what these methods do, please consult their docstrings, or turn to this [Wiki page]()
+For a more in depth explanation for what these methods do, please consult their docstrings, or turn to this [Wiki page](https://github.com/kimiko-dev/Multinational-Retail-Data-Centralisation/wiki/DatabaseExtractor-Methods)
 
 ### Transform
 
 The data was cleaned in the `DataCleaning` module, found in [`data_cleaning.py`](https://github.com/kimiko-dev/Multinational-Retail-Data-Centralisation/blob/master/ETL%20Scripts/data_cleaning.py).
 
-Most of the data was the data was transformed by removing corrupt and NULL rows. (please see this [Wiki page]() for more details.)
+Most of the data was the data was transformed by removing corrupt and NULL rows. (please see this [Wiki page](https://github.com/kimiko-dev/Multinational-Retail-Data-Centralisation/wiki/DataCleaning-Methods) for more details.)
 
-However, for the product data table, I transformed the `weight` column into a standard format i.e. using kilograms (but the 'kg' suffix was removed)
+However, for the product data table, I transformed the `weight` column into a standard format i.e. into kilograms (but the 'kg' suffix was removed)
 
 ### Load
 
