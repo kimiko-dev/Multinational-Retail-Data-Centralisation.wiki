@@ -1,5 +1,8 @@
 ### About
 
+This class can be found in the [`data_extractor.py
+`](https://github.com/kimiko-dev/Multinational-Retail-Data-Centralisation/blob/master/ETL%20Scripts/data_extractor.py) script.
+
 The `DataExtractor` class introduces methods that serve to extract data that needs to be cleaned from various sources. We initialise this class with an engine using `init_db_engine` from the `DatabaseConnector` class as we will using this to connect to the RDS database. We also initialise it with the headers used to connect to the API we will extract data from.
 
 ---
