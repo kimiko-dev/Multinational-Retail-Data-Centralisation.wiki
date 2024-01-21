@@ -1,4 +1,4 @@
-### database_schema.sql
+### [`database_schema.sql`](https://github.com/kimiko-dev/Multinational-Retail-Data-Centralisation/blob/master/SQL%20Scripts/database_schema.sql)
 
 Here, we are adjusting the data types in each table to the correct type. This is crucial to do as we need the correct data types when performing queries. For example, using aggregation functions.
 
@@ -12,7 +12,7 @@ Next in the `dim_products` table, we renamed the `removed` column to `still_avai
 
 In the appropriate tables, we assigned primary keys to columns that appear in the `orders_table`. Conversely, we assigned foreign keys to columns in the `orders_table` which correspond to the primary keys. 
 
-### querying_the_data.sql
+### [`querying_the_data.sql`](https://github.com/kimiko-dev/Multinational-Retail-Data-Centralisation/blob/master/SQL%20Scripts/querying_the_data.sql)
 
 This is a SQL file that contains the queries we were asked to perform. 
 
