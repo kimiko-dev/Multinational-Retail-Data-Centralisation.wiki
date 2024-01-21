@@ -14,7 +14,7 @@ This method takes in the `product_data` `dataframe` and converts all values in t
 
 _Example:_
 
-Let me go through three examples, where we start off with 'kg', 'g' and 'ml'
+Let me go through three examples, where we start off with 'kg', 'g' and 'ml':
 
 - '10kg' will become '10'
 - '343g' will become '0.343'
