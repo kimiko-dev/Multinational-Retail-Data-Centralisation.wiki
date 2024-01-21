@@ -1,8 +1,10 @@
+### About
+
 This class can be found in the [`database_utils.py`](https://github.com/kimiko-dev/Multinational-Retail-Data-Centralisation/blob/master/ETL%20Scripts/database_utils.py) script.
 
 The main purpose of this class is introduce 3 methods that reads credentials, initialises an engine to connect to an RDS database, and to upload cleaned data to a local PostgreSQL database. We will discuss each method below.
 
-### `read_db_creds(file_path)`
+### `read_db_creds`
 
 We give this method the filepath of the credential file, we verify the credentials to check if they are in the correct format, correct file type and if the filepath is correct. We then extract the credential from this file and place them into a dictionary.
 
@@ -46,13 +48,13 @@ engine = init_db_engine(creds)
 
 ---
 
-### `upload_cleaned_data(cleaned_dataframe, table_name)`
+### `upload_cleaned_data`
 
 We supply this method with the cleaned dataframe and the desired table name. It connnects to a local PostgreSQL server and uploads the table to the correct database.
 
 _Example:_
 
-Suppose we had the table cleaned dataframe `cleaned_data` and we want to create a new table in postgres called `'dim_cleaned_data'`, we simply use:
+Suppose we had the cleaned dataframe `cleaned_data` and we want to create a new table in postgres called `'dim_cleaned_data'`, we simply use:
 
 ```
 upload_cleaned_data(cleaned_data, 'dim_cleaned_data')
