@@ -2,7 +2,7 @@ This class can be found in the [`database_utils.py`](https://github.com/kimiko-d
 
 The main purpose of this class is introduce 3 methods that reads credentials, initialises an engine to connect to an RDS database, and to upload cleaned data to a local PostgreSQL database. We will discuss each method below.
 
-### `read_db_creds(file_path)`:
+### `read_db_creds(file_path)`
 
 We give this method the filepath of the credential file, we verify the credentials to check if they are in the correct format, correct file type and if the filepath is correct. We then extract the credential from this file and place them into a dictionary.
 
@@ -31,7 +31,7 @@ the method `read_db_creds('db_creds.yaml')` will return:
 
 ---
 
-### `init_db_engine`: 
+### `init_db_engine`
 
 We use the dictionary of credentials from `read_db_creds` to initialise an engine that will be used to connect to the RDS database.
 
@@ -46,7 +46,7 @@ engine = init_db_engine(creds)
 
 ---
 
-### `upload_cleaned_data(cleaned_dataframe, table_name)`: 
+### `upload_cleaned_data(cleaned_dataframe, table_name)`
 
 We supply this method with the cleaned dataframe and the desired table name. It connnects to a local PostgreSQL server and uploads the table to the correct database.
 
