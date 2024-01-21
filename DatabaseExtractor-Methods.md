@@ -18,7 +18,7 @@ Suppose we have an RDS database with the following three tables names `'table_1'
 
 ---
 
-### `read_rds_table(table)` 
+### `read_rds_table` 
 
 This method is used to fetch the data from the RDS database table. We use the `read_sql_table` from the `pandas` module, which takes in the `table` name and the connection to the `engine` from the `DatabaseConnector`. It returns a `dataframe` which is used in cleaning.
 
@@ -32,7 +32,7 @@ table_2_df = read_rds_table('table_2')
 
 ---
 
-### `retrieve_pdf_data(URL)`
+### `retrieve_pdf_data`
 
 This method retrieves tabular data from a URL we have provided as an argument. We validate the URL, if it is valid, a `dataframe` is returned with the correct data. If the URL is not valid, an error is thrown and `None` is returned.
 
@@ -51,14 +51,41 @@ table_dataframe = retrieve_pdf_data(pdf_url)
 
 This method simply sends a GET request to the API to obtain the number of stores. The request is returned as a dictionary, so we return the value from the key `number_stores`, which is an integer.
 
+_Example:_
+
+Let us suppose there are 43 stores located on the API. To get the number of stores, we simply use:
+
+```
+number_of_stores = list_number_of_stores()
+```
+
+Which will give `number_of_stores = 43`
+
 ---
 
 ### `retrieve_stores_data`
 
 This method uses the `list_number_of_stores` method from before as we need to iterate through each store number and perform a GET request. We then insert each of the stores data into a `dataframe` which is returned after we have obtained all the stores information.
 
+_Example:_
+
+Using the API from before, to get a dataframe with 43 rows, where each row corresponds to a store, we simply use:
+
+```
+store_data = retrieve_stores_data
+```
+
 ---
 
-### `extract_from_s3(link)`
+### `extract_from_s3`
 
-This method uses the `boto3` module to initialise an S3 client. By breaking up the link into each necessary part, we use the parts in `download_file` to download the file we need. Then we find the file type and insert the data into a dataframe according to the file type. `.csv` and `.json` are supported
+This method uses the `boto3` module to initialise an S3 client. By breaking up the link into each necessary part, we use the parts in `download_file` to download the file we need. Then we find the file type and insert the data into a dataframe according to the file type. `.csv` and `.json` are supported.
+
+_Example:_
+
+Suppose we have the S3 bucket located at `'https://s3.amazonaws.com/dummy-bucket/dummy-file.json'` and we wish to turn 'dummy-file.json' into a dataframe, we simply use the following code:
+
+```
+s3_url = 'https://s3.amazonaws.com/dummy-bucket/dummy-file.txt'
+dummy_dataframe = extract_from_s3(s3_url)
+```
